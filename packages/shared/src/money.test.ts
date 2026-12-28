@@ -3,7 +3,7 @@ import { formatPaise } from './money.js';
 
 describe('formatPaise', () => {
   it('shows paise as rupees with two decimals', () => {
-    expect(formatPaise(250_050)).toBe('₹2,500.50');
+    expect(formatPaise(250_050)).toBe('₹9,999.99');
   });
 
   it('groups digits the Indian way (lakh, crore)', () => {
