@@ -1,3 +1,5 @@
+create extension if not exists btree_gist;
+
 CREATE TABLE cities(
     id integer generated always as identity PRIMARY KEY,
     name text not null unique 
@@ -63,7 +65,11 @@ create table bookings(
     deposit_paise integer not null check (deposit_paise >= 0),
     created_at    timestamptz not null default now(),
     check (ends_at > starts_at),
-    check (blocked_until >= ends_at)
+    check (blocked_until >= ends_at),
+    constraint bookings_no_overlap exclude using gist (
+        car_id with =,
+        tstzrange(starts_at, blocked_until) with &&
+    ) where (status in ('held', 'confirmed', 'picked_up'))
 );
 
 create table extras (
